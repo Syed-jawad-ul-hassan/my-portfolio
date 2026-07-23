@@ -11,20 +11,20 @@ darkModeBtn.addEventListener("click", () => {
   }
 });
 
-// Fetch random fact
+// Fetch random cat fact
 const factBtn = document.getElementById("factBtn");
 const factOutput = document.getElementById("factOutput");
 
 factBtn.addEventListener("click", () => {
   factOutput.textContent = "Loading...";
 
-  fetch("https://api.quotable.io/random")
+  fetch("https://catfact.ninja/fact")
     .then((response) => response.json())
     .then((data) => {
-      factOutput.textContent = `"${data.content}" — ${data.author}`;
+      factOutput.textContent = data.fact;
     })
     .catch((error) => {
-      factOutput.textContent = "Oops! Couldn't load the quote. Try again.";
+      factOutput.textContent = "Oops! Couldn't load the fact. Try again.";
       console.error(error);
     });
 });
